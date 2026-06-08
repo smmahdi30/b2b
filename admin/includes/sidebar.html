@@ -1,0 +1,28 @@
+﻿<nav class="col-md-3 col-lg-2 d-md-block sidebar collapse p-0" id="adminSidebar">
+  <div class="position-sticky pt-3">
+    <button class="sidebar-close" type="button" onclick="var s=document.getElementById('adminSidebar');if(s){bootstrap.Collapse.getOrCreateInstance(s).hide()}" aria-label="Close menu">&times;</button>
+    <div class="px-3 mb-3">
+      <div class="bg-white rounded-1 p-2 text-start">
+        <img src="../assets/images/logo.svg" alt="Wholesale Pro" style="height:26px; max-width:100%; display:block" />
+      </div>
+    </div>
+    <ul class="nav flex-column">
+      <li class="nav-item"><a class="nav-link{SIDEBAR_DASHBOARD}" href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link{SIDEBAR_ORDERS}" href="orders.html"><i class="bi bi-cart-check me-2"></i> Orders</a></li>
+      <li class="nav-item"><a class="nav-link{SIDEBAR_PRODUCTS}" href="products.html"><i class="bi bi-box-seam me-2"></i> Products</a>
+        <ul class="nav flex-column ms-3" style="list-style:none">
+          <li class="nav-item"><a class="nav-link py-1" href="options.html"><i class="bi bi-sliders me-2"></i> Options</a></li>
+        </ul>
+      </li>
+      <li class="nav-item"><a class="nav-link{SIDEBAR_WHOLESALERS}" href="wholesalers.html"><i class="bi bi-people me-2"></i> Wholesalers</a></li>
+      <li class="nav-item"><a class="nav-link{SIDEBAR_PENDING}" href="pending-registrations.html"><i class="bi bi-clock-history me-2"></i> Pending Approvals</a></li>
+      <li class="nav-item"><a class="nav-link{SIDEBAR_DELIVERY}" href="delivery.html"><i class="bi bi-truck me-2"></i> Delivery</a></li>
+      <li class="nav-item"><a class="nav-link{SIDEBAR_REPORTS}" href="reports.html"><i class="bi bi-graph-up me-2"></i> Reports</a></li>
+      <li class="nav-item"><a class="nav-link" href="delivery-men.html"><i class="bi bi-person-badge me-2"></i> Delivery Men</a></li>
+      <li class="nav-item"><a class="nav-link" href="payments.html"><i class="bi bi-credit-card me-2"></i> Payments</a></li>
+      <li class="nav-item"><a class="nav-link" href="discounts.html"><i class="bi bi-tags me-2"></i> Discounts</a></li>
+      <li class="nav-item"><a class="nav-link" href="shipping-zones.html"><i class="bi bi-geo-alt me-2"></i> Shipping</a></li>
+      <li class="nav-item"><a class="nav-link" href="tax-settings.html"><i class="bi bi-percent me-2"></i> Tax</a></li>
+    </ul>
+  </div>
+</nav>

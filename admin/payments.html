@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment History - Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="../assets/css/app.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>.stat-card-icon { width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:0.5rem }</style>
+<script>
+function toggleSubmenu(el) {
+  var sub = el.parentElement.querySelector('.nav-submenu');
+  if (sub) { sub.style.display = sub.style.display === 'block' ? 'none' : 'block'; }
+}
+</script>
+  </head>
+  <body>
+    <div class="container-fluid p-0">
+      <div class="row g-0">
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse p-0" id="adminSidebar">
+          <div class="position-sticky pt-3">
+            <button class="sidebar-close" type="button" onclick="var s=document.getElementById('adminSidebar');if(s){bootstrap.Collapse.getOrCreateInstance(s).hide()}" aria-label="Close menu">&times;</button>
+            <div class="px-3 mb-3"><div class="bg-white rounded-1 p-2 text-start"><img src="../assets/images/logo.svg" alt="Wholesale Pro" style="height:26px; max-width:100%; display:block" /></div></div>
+            <ul class="nav flex-column">
+              <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link" href="orders.html"><i class="bi bi-cart-check me-2"></i> Orders</a></li>
+              <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="toggleSubmenu(this)"><i class="bi bi-box-seam me-2"></i> Products <i class="bi bi-chevron-down float-end mt-1"></i></a>
+                <ul class="nav flex-column ms-3 nav-submenu" style="list-style:none;display:none"><li class="nav-item"><a class="nav-link py-1" href="options.html"><i class="bi bi-sliders me-2"></i> Options</a></li></ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="wholesalers.html"><i class="bi bi-people me-2"></i> Wholesalers</a></li>
+              <li class="nav-item"><a class="nav-link" href="pending-registrations.html"><i class="bi bi-clock-history me-2"></i> Pending Approvals</a></li>
+              <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="toggleSubmenu(this)"><i class="bi bi-truck me-2"></i> Delivery <i class="bi bi-chevron-down float-end mt-1"></i></a>
+                <ul class="nav flex-column ms-3 nav-submenu" style="list-style:none;display:none">
+                  <li class="nav-item"><a class="nav-link py-1" href="delivery-cash.html"><i class="bi bi-cash me-2"></i> Cash Tracking</a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="reports.html"><i class="bi bi-graph-up me-2"></i> Reports</a></li>
+              <li class="nav-item"><a class="nav-link" href="delivery-men.html"><i class="bi bi-person-badge me-2"></i> Delivery Men</a></li>
+              <li class="nav-item"><a class="nav-link active" href="payments.html"><i class="bi bi-credit-card me-2"></i> Payments</a></li>
+              <li class="nav-item"><a class="nav-link" href="discounts.html"><i class="bi bi-tags me-2"></i> Discounts</a></li>
+              <li class="nav-item"><a class="nav-link" href="shipping-zones.html"><i class="bi bi-geo-alt me-2"></i> Shipping</a></li>
+              <li class="nav-item"><a class="nav-link" href="tax-settings.html"><i class="bi bi-percent me-2"></i> Tax</a></li>
+              <li class="nav-item"><a class="nav-link" href="settings.html"><i class="bi bi-gear me-2"></i> Settings</a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="col-md-9 ms-sm-auto col-lg-10">
+          <header class="admin-header d-flex justify-content-between align-items-center">
+            <button class="btn btn-link d-md-none text-dark p-0 me-3" type="button" data-bs-toggle="collapse" data-bs-target=".sidebar"><i class="bi bi-list fs-3"></i></button>
+            <div class="d-flex align-items-center gap-3 ms-auto">
+              <a href="settings.html" class="btn btn-light btn-sm rounded-circle"><i class="bi bi-gear"></i></a>
+              <div class="dropdown">
+                <button class="btn btn-link p-0 border-0 d-flex align-items-center gap-2 text-decoration-none" type="button" data-bs-toggle="dropdown">
+                  <div class="admin-user-avatar">A</div><span class="d-none d-sm-inline text-dark fw-semibold">Admin User</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                  <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i> Profile</a></li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#logoutModal"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                </ul>
+              </div>
+            </div>
+          </header>
+          <main class="px-md-4 py-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
+              <h1 class="h4 fw-bold">Payment History</h1>
+              <div class="d-flex gap-1 flex-wrap">
+                <select class="form-select form-select-sm" style="width:auto" id="paymentFilter" onchange="renderPayments()">
+                  <option value="">All</option><option value="Paid">Paid</option><option value="Unpaid">Unpaid</option><option value="Refunded">Refunded</option>
+                </select>
+                <button class="btn btn-sm btn-outline-info" onclick="exportPaymentCSV()"><i class="bi bi-download me-1"></i> Export</button>
+              </div>
+            </div>
+            <div class="row g-2 mb-3" id="paymentKpiRow"></div>
+            <div class="card border-0 shadow-sm"><div class="card-body p-0"><div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 small">
+                <thead class="table-light"><tr><th class="ps-3">#</th><th>Order ID</th><th>Wholesaler</th><th>Amount</th><th>Method</th><th>Date</th><th class="text-end pe-3">Status</th></tr></thead>
+                <tbody id="paymentTableBody"></tbody>
+              </table>
+            </div></div></div>
+          </main>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="logoutModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-sm"><div class="modal-content border-0 shadow">
+      <div class="modal-body text-center p-4"><i class="bi bi-box-arrow-right text-danger display-5 mb-3 d-block"></i><h6 class="fw-bold">Ready to leave?</h6><p class="small text-muted mb-3">Are you sure you want to log out?</p><div class="d-flex gap-2 justify-content-center"><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Cancel</button><a href="../index.html" class="btn btn-sm btn-danger"><i class="bi bi-box-arrow-right me-1"></i>Logout</a></div></div>
+    </div></div></div>
+    <script src="../assets/js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    var payments = JSON.parse(localStorage.getItem('admin_payments')) || [
+      { id: 1, order: 'ORD-1001', wholesaler: 'City Mart', amount: 24000, method: 'bkash', date: '2026-06-01', status: 'Paid' },
+      { id: 2, order: 'ORD-1002', wholesaler: 'Global Traders', amount: 18500, method: 'Bank Transfer', date: '2026-06-02', status: 'Paid' },
+      { id: 3, order: 'ORD-1003', wholesaler: 'Metro Supplies', amount: 32000, method: 'Cash', date: '2026-06-03', status: 'Unpaid' },
+      { id: 4, order: 'ORD-1004', wholesaler: 'Star Retailers', amount: 12500, method: 'bkash', date: '2026-06-04', status: 'Refunded' },
+      { id: 5, order: 'ORD-1005', wholesaler: 'Prime Distributors', amount: 41000, method: 'Bank Transfer', date: '2026-06-05', status: 'Paid' }
+    ];
+    function savePayments() { localStorage.setItem('admin_payments', JSON.stringify(payments)); }
+    function renderPayments() {
+      var filter = document.getElementById('paymentFilter').value;
+      var data = filter ? payments.filter(function (p) { return p.status === filter; }) : payments;
+      var total = 0, paid = 0, unpaid = 0;
+      data.forEach(function (p) { total += p.amount; if (p.status === 'Paid') paid += p.amount; else if (p.status === 'Unpaid') unpaid += p.amount; });
+      document.getElementById('paymentKpiRow').innerHTML =
+        '<div class="col-4 col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body p-3"><div class="small text-muted">Total</div><div class="fw-bold fs-5">&#2547; ' + total.toLocaleString() + '</div></div></div></div>' +
+        '<div class="col-4 col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body p-3"><div class="small text-muted">Collected</div><div class="fw-bold fs-5 text-success">&#2547; ' + paid.toLocaleString() + '</div></div></div></div>' +
+        '<div class="col-4 col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body p-3"><div class="small text-muted">Outstanding</div><div class="fw-bold fs-5 text-warning">&#2547; ' + unpaid.toLocaleString() + '</div></div></div></div>';
+      var tbody = document.getElementById('paymentTableBody');
+      tbody.innerHTML = '';
+      if (data.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">No payments found</td></tr>'; return; }
+      data.forEach(function (p) {
+        var cls = p.status === 'Paid' ? 'success' : p.status === 'Unpaid' ? 'warning' : 'secondary';
+        tbody.insertAdjacentHTML('beforeend',
+          '<tr><td class="ps-3">' + p.id + '</td><td class="fw-semibold">' + p.order + '</td><td>' + p.wholesaler + '</td><td>&#2547; ' + p.amount.toLocaleString() + '</td><td>' + p.method + '</td><td>' + p.date + '</td><td class="text-end pe-3"><span class="badge bg-' + cls + '">' + p.status + '</span></td></tr>');
+      });
+    }
+    function exportPaymentCSV() {
+      var csv = 'ID,Order,Wholesaler,Amount,Method,Date,Status\n';
+      payments.forEach(function (p) { csv += p.id + ',' + p.order + ',' + p.wholesaler + ',' + p.amount + ',' + p.method + ',' + p.date + ',' + p.status + '\n'; });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'payment-history.csv'; a.click(); showToast('CSV exported');
+    }
+    document.addEventListener('DOMContentLoaded', renderPayments);
+    </script>
+  <footer class="text-center text-muted small py-3 border-top mt-4">
+    &copy; 2026 Wholesale Platform. All rights reserved.
+  </footer>
+  </body>
+</html>

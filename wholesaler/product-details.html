@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details - Wholesale Pro</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="../assets/css/app.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top ws-navbar">
+      <div class="container-fluid px-3 px-md-4">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="catalog.html">
+          <i class="bi bi-box-seam-fill me-2 text-primary"></i> Wholesale Pro
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="catalog.html">Catalog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="orders.html">My Orders</a>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <a href="#" class="btn btn-outline-light position-relative border-0" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+              <i class="bi bi-cart3 fs-5"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+            </a>
+            <div class="dropdown">
+              <button class="btn btn-dark d-flex align-items-center gap-2 border-0 py-1 px-2" type="button" data-bs-toggle="dropdown">
+                <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;">
+                  <span class="small fw-bold text-white">C</span>
+                </div>
+                <span class="d-none d-md-inline small">City Mart</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="bi bi-heart me-2 text-danger"></i> Wishlist</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#wholesalerLogoutModal"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+      <div class="content-wrapper">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="catalog.html" class="text-decoration-none">Catalog</a></li>
+            <li class="breadcrumb-item active" id="detailBreadcrumb">Product</li>
+          </ol>
+        </nav>
+
+        <!-- Product Detail -->
+        <div class="product-detail-layout">
+          <!-- Left: Gallery -->
+          <div class="detail-gallery">
+            <div class="detail-main-image" id="detailMainImageContainer">
+              <img id="detailMainImage" src="" alt="Product" />
+              <div class="zoom-badge">
+                <i class="bi bi-zoom-in"></i> Click to Zoom
+              </div>
+            </div>
+            <div class="detail-thumbnails" id="detailThumbnails">
+              <!-- Thumbnails inserted here -->
+            </div>
+          </div>
+
+          <!-- Right: Info -->
+          <div class="detail-info">
+            <h1 class="detail-title" id="detailTitle"></h1>
+
+            <div class="detail-meta">
+              <span class="detail-rating" id="detailRating"></span>
+              <span class="text-muted" id="detailReviews"></span>
+              <span class="sku-badge">SKU: <span id="detailSKU"></span></span>
+              <span class="text-muted">Brand: <strong id="detailBrand"></strong></span>
+            </div>
+
+            <div class="price-section">
+              <div class="price-display">
+                <span class="price-current" id="detailPrice"></span>
+                <span class="price-original" id="detailOriginalPrice"></span>
+                <span class="price-savings" id="detailSavings"></span>
+              </div>
+              <div class="stock-info">
+                <i class="bi bi-check-circle"></i>
+                <span id="detailStock"></span>
+              </div>
+            </div>
+
+            <h6 class="fw-bold mb-3">Wholesale Pricing</h6>
+            <div class="table-responsive">
+            <table class="pricing-table">
+              <thead>
+                <tr>
+                  <th>Quantity</th>
+                  <th>B2B Price</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="detailPricingBody">
+                <!-- Pricing tiers inserted here -->
+              </tbody>
+            </table>
+            </div>
+
+            <div class="description-section">
+              <h6>Description</h6>
+              <p id="detailDescription"></p>
+            </div>
+
+            <div class="trust-badges">
+              <span><i class="bi bi-patch-check-fill text-primary"></i> 100% Authentic</span>
+              <span><i class="bi bi-graph-up-arrow text-success"></i> Bulk Discounts</span>
+              <span><i class="bi bi-currency-exchange text-warning"></i> Best Price Guarantee</span>
+            </div>
+
+            <div class="variation-group" id="variationWrapper">
+              <label for="variationSelect">Package Size:</label>
+              <select id="variationSelect" class="form-select form-select-sm">
+                <option value="">Standard pack</option>
+              </select>
+            </div>
+
+            <div class="quantity-group">
+              <label for="qtyInput">Quantity:</label>
+              <div class="qty-input">
+                <button class="qty-btn">−</button>
+                <input type="number" id="qtyInput" value="1" min="1" />
+                <button class="qty-btn">+</button>
+              </div>
+            </div>
+
+            <button class="btn-add-cart" onclick="addToCartFromDetail()">
+              <i class="bi bi-cart-plus me-2"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Similar Products -->
+        <section class="similar-section mt-5">
+          <h3 class="fw-bold mb-4">Similar Products</h3>
+          <div class="product-grid" id="similarProductGrid">
+            <!-- Rendered by renderSimilarProducts() -->
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Zoom Modal -->
+    <div id="zoomModal" class="zoom-modal">
+      <img id="detailZoomImage" src="" alt="Zoomed" class="zoom-modal-image" />
+      <button class="zoom-close">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" data-bs-backdrop="false">
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold"><i class="bi bi-cart3 me-2 text-primary"></i>Shopping Cart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body p-3" id="sidebarCartItems">
+        <!-- Rendered by renderSidebarCart() -->
+      </div>
+      <div class="sidebar-cart-footer" style="display:none;">
+        <div class="sidebar-cart-total">
+          <span>Subtotal</span>
+          <span id="sidebarCartTotal">৳0</span>
+        </div>
+        <a href="cart.html" class="btn btn-outline-primary w-100 mb-2"><i class="bi bi-bag me-1"></i> View Full Cart</a>
+        <a href="checkout.html" class="btn btn-primary w-100"><i class="bi bi-credit-card me-1"></i> Checkout Now</a>
+      </div>
+    </div>
+
+    <!-- Logout Modal -->
+    <div class="modal fade" id="wholesalerLogoutModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow">
+          <div class="modal-body text-center p-4">
+            <i class="bi bi-box-arrow-right text-danger display-5 mb-3 d-block"></i>
+            <h6 class="fw-bold">Ready to leave?</h6>
+            <p class="small text-muted mb-3">Are you sure you want to log out?</p>
+            <div class="d-flex gap-2 justify-content-center">
+              <button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Cancel</button>
+              <a href="../index.html" class="btn btn-sm btn-danger"><i class="bi bi-box-arrow-right me-1"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+  </body>
+</html>

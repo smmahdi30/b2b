@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wholesale Catalog - Wholesale Pro</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="../assets/css/app.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top ws-navbar">
+      <div class="container-fluid px-3 px-md-4">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="catalog.html">
+          <i class="bi bi-box-seam-fill me-2 text-primary"></i> Wholesale Pro
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="catalog.html">Catalog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="orders.html">My Orders</a>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <a href="#" class="btn btn-outline-light position-relative border-0" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+              <i class="bi bi-cart3 fs-5"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+            </a>
+            <div class="dropdown">
+              <button class="btn btn-dark d-flex align-items-center gap-2 border-0 py-1 px-2" type="button" data-bs-toggle="dropdown">
+                <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;">
+                  <span class="small fw-bold text-white">C</span>
+                </div>
+                <span class="d-none d-md-inline small">City Mart</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="bi bi-heart me-2 text-danger"></i> Wishlist</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#wholesalerLogoutModal"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+      <div class="content-wrapper">
+        <main>
+          <div class="page-header">
+            <div>
+              <h2><i class="bi bi-shop me-2"></i> Wholesale Catalog</h2>
+              <small class="text-muted">Browse and order wholesale products</small>
+            </div>
+            <div class="d-flex gap-2 align-items-center flex-wrap">
+              <div class="search-box">
+                <i class="bi bi-search search-icon"></i>
+                <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Search products..." autocomplete="off">
+              </div>
+              <select class="form-select form-select-sm" id="sortSelect" style="width:auto">
+                <option value="newest">Newest Arrivals</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="popular">Most Popular</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-2" id="activeFilters"></div>
+          <div class="d-flex justify-content-between align-items-center mt-2 mb-1">
+            <small class="text-muted" id="resultsCount">Showing 1-4 of 16 products</small>
+          </div>
+
+          <!-- Filter Toggle (Mobile) -->
+          <button class="btn btn-outline-primary d-lg-none mb-3 w-100" type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse">
+            <i class="bi bi-sliders me-2"></i> Filters
+          </button>
+
+          <div class="row g-4">
+            <!-- Sidebar Filters -->
+            <div class="col-lg-3">
+              <div class="collapse d-lg-block" id="filterCollapse">
+              <div class="card">
+                <div class="card-header">
+                  <h5 class="mb-0">Filters</h5>
+                </div>
+                <div class="card-body">
+                  <!-- Category -->
+                  <div class="filter-section">
+                    <h6>Category</h6>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="cat1"
+                      />
+                      <label class="form-check-label" for="cat1"
+                        >Grains & Pulses</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="cat2"
+                      />
+                      <label class="form-check-label" for="cat2"
+                        >Oil & Fats</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="cat3"
+                      />
+                      <label class="form-check-label" for="cat3"
+                        >Spices & Herbs</label
+                      >
+                    </div>
+                  </div>
+
+                  <!-- Brand -->
+                  <div class="filter-section">
+                    <h6>Brand</h6>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="br1"
+                      />
+                      <label class="form-check-label" for="br1"
+                        >Bashundhara</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="br2"
+                      />
+                      <label class="form-check-label" for="br2">Fresh</label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="br3"
+                      />
+                      <label class="form-check-label" for="br3">ACI Pure</label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="br4"
+                      />
+                      <label class="form-check-label" for="br4">Radhuni</label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="br5"
+                      />
+                      <label class="form-check-label" for="br5">Molla Salt</label>
+                    </div>
+                  </div>
+
+                  <!-- Price Range -->
+                  <div class="filter-section">
+                    <h6>Price Range</h6>
+                    <div class="row g-2">
+                      <div class="col-6">
+                        <input
+                          type="number"
+                          class="form-control form-control-sm"
+                          id="priceMin"
+                          placeholder="Min"
+                          value="0"
+                        />
+                      </div>
+                      <div class="col-6">
+                        <input
+                          type="number"
+                          class="form-control form-control-sm"
+                          id="priceMax"
+                          placeholder="Max"
+                          value="5000"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Stock -->
+                  <div class="filter-section">
+                    <h6>Stock Status</h6>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="stock1"
+                        checked
+                      />
+                      <label class="form-check-label" for="stock1"
+                        >In Stock</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="stock2"
+                      />
+                      <label class="form-check-label" for="stock2"
+                        >Low Stock</label
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </div> <!-- /filterCollapse -->
+            </div>
+
+            <!-- Product Grid -->
+            <div class="col-lg-9">
+              <div class="product-grid" id="productGrid">
+                <!-- Products inserted here -->
+              </div>
+
+              <!-- Pagination -->
+              <div class="pagination-container" id="paginationContainer">
+                <!-- Pagination buttons inserted here -->
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Recently Viewed -->
+    <div class="mt-4" id="recentlyViewedSection" style="display:none">
+      <h5 class="mb-3"><i class="bi bi-clock-history me-2"></i> Recently Viewed</h5>
+      <div class="product-grid" id="recentlyViewedGrid"></div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal fade" id="quickViewModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+          <div class="modal-header border-0 pb-0">
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body p-4 pt-2">
+            <div class="row g-4">
+              <div class="col-md-5">
+                <img class="qv-image img-fluid rounded" src="" alt="">
+              </div>
+              <div class="col-md-7">
+                <h5 class="qv-title fw-bold mb-1"></h5>
+                <div class="qv-brand small text-muted mb-2"></div>
+                <div class="qv-rating mb-2"></div>
+                <div class="qv-price fs-5 fw-bold text-primary mb-1"></div>
+                <div class="qv-stock mb-2"><span class="stock-dot"></span></div>
+                <p class="qv-desc small text-muted mb-3"></p>
+                <div class="qv-variations mb-2"></div>
+                <div class="d-flex align-items-center gap-2 mb-3">
+                  <label class="small fw-semibold">Qty:</label>
+                  <div class="qty-input-group" style="width:120px">
+                    <button class="qty-btn" onclick="var inp=document.getElementById('qvQty');if(parseInt(inp.value)>1)inp.value=parseInt(inp.value)-1">−</button>
+                    <input type="number" id="qvQty" class="form-control form-control-sm text-center" value="1" min="1">
+                    <button class="qty-btn" onclick="var inp=document.getElementById('qvQty');inp.value=parseInt(inp.value)+1">+</button>
+                  </div>
+                </div>
+                <button class="btn btn-primary w-100 qv-add-btn"><i class="bi bi-cart-plus me-1"></i> Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" data-bs-backdrop="false">
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold"><i class="bi bi-cart3 me-2 text-primary"></i>Shopping Cart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body p-3" id="sidebarCartItems">
+        <!-- Rendered by renderSidebarCart() -->
+      </div>
+      <div class="sidebar-cart-footer" style="display:none;">
+        <div class="sidebar-cart-total">
+          <span>Subtotal</span>
+          <span id="sidebarCartTotal">৳0</span>
+        </div>
+        <a href="cart.html" class="btn btn-outline-primary w-100 mb-2"><i class="bi bi-bag me-1"></i> View Full Cart</a>
+        <a href="checkout.html" class="btn btn-primary w-100"><i class="bi bi-credit-card me-1"></i> Checkout Now</a>
+      </div>
+    </div>
+
+    <!-- Logout Modal -->
+    <div class="modal fade" id="wholesalerLogoutModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow">
+          <div class="modal-body text-center p-4">
+            <i class="bi bi-box-arrow-right text-danger display-5 mb-3 d-block"></i>
+            <h6 class="fw-bold">Ready to leave?</h6>
+            <p class="small text-muted mb-3">Are you sure you want to log out?</p>
+            <div class="d-flex gap-2 justify-content-center">
+              <button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Cancel</button>
+              <a href="../index.html" class="btn btn-sm btn-danger"><i class="bi bi-box-arrow-right me-1"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+  </body>
+</html>
